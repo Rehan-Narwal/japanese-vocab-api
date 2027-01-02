@@ -55,8 +55,7 @@ def add_word(word:str,user_id:int = Depends(get_current_user),db:Session=Depends
     reading = data["reading"]
     meaning = data["meaning"]
 
-    check_value = japanese or reading
-    already_exists = db.query(models.Word).filter(models.Word.japanese == check_value,models.Word.owner_id==user_id).first()
+    already_exists = db.query(models.Word).filter(models.Word.japanese==japanese,models.Word.reading==reading,models.Word.owner_id==user_id).first()
 
     if already_exists:
         raise HTTPException(status_code=409,detail="Word already exists")
