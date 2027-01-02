@@ -56,7 +56,13 @@ def auth_headers(client):
 def fake_jisho(monkeypatch):
     """Replace the real Jisho call with a fixed answer: a word with no kanji form."""
 
+    words = {
+        "sayonara": {"japanese": "", "reading": "さよなら", "meaning": "goodbye"},
+        "arigatou": {"japanese": "", "reading": "ありがとう", "meaning": "thanks"},
+        "suru": {"japanese": "為る", "reading": "する", "meaning": "to do"},
+    }
+
     def fake_fetch(word):
-        return {"japanese": "", "reading": "さよなら", "meaning": "goodbye"}
+        return words[word]  
 
     monkeypatch.setattr(main, "fetch_jisho_word", fake_fetch)
